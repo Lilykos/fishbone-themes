@@ -38,7 +38,24 @@
     "--worktree-sidebar-accent": "#b1bac7",
     "--worktree-sidebar-accent-foreground": "#1c232f",
     "--worktree-sidebar-border": "#a6b0be",
-    "--worktree-sidebar-ring": "#30558f"
+    "--worktree-sidebar-ring": "#30558f",
+    "--tab-bar": "#c6cdd7",
+    "--tab-active": "#d0d6de",
+    "--tab-active-foreground": "#1c232f",
+    "--tab-active-indicator": "#30558f",
+    "--tab-inactive": "#c6cdd7",
+    "--tab-inactive-foreground": "#424c5a",
+    "--text-link": "#1b5782",
+    "--editor-selection": "#30558f33",
+    "--diff-added": "#3e5a17",
+    "--diff-removed": "#8e3150",
+    "--git-decoration-added": "#3e5a17",
+    "--git-decoration-untracked": "#3e5a17",
+    "--git-decoration-modified": "#704b00",
+    "--git-decoration-deleted": "#8e3150",
+    "--git-decoration-renamed": "#1b5782",
+    "--git-decoration-copied": "#1b5782",
+    "--git-decoration-ignored": "#525a66"
   },
   "tokenColors": [
     {

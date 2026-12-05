@@ -27,7 +27,27 @@
     "punct": "#3a4455",
     "tag": "#6340a0",
     "attr": "#1b5782",
-    "red": "#8e3150"
+    "red": "#8e3150",
+    "ansi": {
+      "red": "#a3262a",
+      "brightRed": "#b21f24",
+      "green": "#306117",
+      "brightGreen": "#2f6812",
+      "yellow": "#6b5019",
+      "brightYellow": "#755515",
+      "blue": "#235597",
+      "brightBlue": "#1e5aa9",
+      "magenta": "#972380",
+      "brightMagenta": "#a31d88",
+      "cyan": "#185d65",
+      "brightCyan": "#13636c",
+      "black": "#1c232f",
+      "brightBlack": "#525a66",
+      "white": "#a6b0be",
+      "brightWhite": "#d6dbe2",
+      "cursor": "#30558f",
+      "selectionBackground": "#adbacd"
+    }
   },
   "tidewater": {
     "title": "Tidewater",
@@ -57,7 +77,27 @@
     "punct": "#384749",
     "tag": "#58449c",
     "attr": "#135972",
-    "red": "#8e3150"
+    "red": "#8e3150",
+    "ansi": {
+      "red": "#a3262a",
+      "brightRed": "#b21f24",
+      "green": "#306117",
+      "brightGreen": "#2f6812",
+      "yellow": "#6d521a",
+      "brightYellow": "#775615",
+      "blue": "#235597",
+      "brightBlue": "#1e5aa9",
+      "magenta": "#972380",
+      "brightMagenta": "#a31d88",
+      "cyan": "#185f67",
+      "brightCyan": "#14656f",
+      "black": "#1a2627",
+      "brightBlack": "#4e5a5c",
+      "white": "#a3b2b3",
+      "brightWhite": "#d4dede",
+      "cursor": "#1f6470",
+      "selectionBackground": "#a7bec1"
+    }
   },
   "oyster": {
     "title": "Oyster",
@@ -87,7 +127,27 @@
     "punct": "#36383d",
     "tag": "#683277",
     "attr": "#1d4a76",
-    "red": "#7c2e32"
+    "red": "#7c2e32",
+    "ansi": {
+      "red": "#912226",
+      "brightRed": "#a01c21",
+      "green": "#2a5714",
+      "brightGreen": "#2a5d10",
+      "yellow": "#614817",
+      "brightYellow": "#6a4d13",
+      "blue": "#1f4c86",
+      "brightBlue": "#1b5198",
+      "magenta": "#861f72",
+      "brightMagenta": "#931a7b",
+      "cyan": "#15545b",
+      "brightCyan": "#115a62",
+      "black": "#131416",
+      "brightBlack": "#4e4f54",
+      "white": "#9a9fa8",
+      "brightWhite": "#cacdd1",
+      "cursor": "#4a4f96",
+      "selectionBackground": "#a9adc0"
+    }
   },
   "shoal": {
     "title": "Shoal",
@@ -117,7 +177,27 @@
     "punct": "#d2d9e0",
     "tag": "#a5c3ec",
     "attr": "#a5dfd4",
-    "red": "#f3afb4"
+    "red": "#f3afb4",
+    "ansi": {
+      "red": "#e4afb0",
+      "brightRed": "#efcfd0",
+      "green": "#8bcd6a",
+      "brightGreen": "#bbe2a7",
+      "yellow": "#d5b981",
+      "brightYellow": "#e6d5b3",
+      "blue": "#a5bfe1",
+      "brightBlue": "#c8d8ed",
+      "magenta": "#e3abd8",
+      "brightMagenta": "#eecde8",
+      "cyan": "#77c9d2",
+      "brightCyan": "#afdfe4",
+      "black": "#292f3b",
+      "brightBlack": "#afb9c4",
+      "white": "#b6bfcb",
+      "brightWhite": "#f1f3f7",
+      "cursor": "#8ec5dc",
+      "selectionBackground": "#53667a"
+    }
   },
   "steelhead": {
     "title": "Steelhead",
@@ -147,7 +227,27 @@
     "punct": "#d0d3d7",
     "tag": "#c4b0ee",
     "attr": "#9fdcd2",
-    "red": "#efb4b9"
+    "red": "#efb4b9",
+    "ansi": {
+      "red": "#e3abad",
+      "brightRed": "#edc9cb",
+      "green": "#84ca60",
+      "brightGreen": "#b2de9c",
+      "yellow": "#d2b579",
+      "brightYellow": "#e3d0ab",
+      "blue": "#9fbbdf",
+      "brightBlue": "#c2d3eb",
+      "magenta": "#e2a7d6",
+      "brightMagenta": "#ecc6e4",
+      "cyan": "#6ec5cf",
+      "brightCyan": "#a5dbe1",
+      "black": "#2a2d31",
+      "brightBlack": "#aeb2b8",
+      "white": "#b5b8bf",
+      "brightWhite": "#f1f1f4",
+      "cursor": "#a9b8f0",
+      "selectionBackground": "#61677c"
+    }
   },
   "bluefin": {
     "title": "Bluefin",
@@ -177,6 +277,26 @@
     "punct": "#cfd6e0",
     "tag": "#a9c1f2",
     "attr": "#9fd8d6",
-    "red": "#f1acb4"
+    "red": "#f1acb4",
+    "ansi": {
+      "red": "#e4afb0",
+      "brightRed": "#efcfd0",
+      "green": "#89cd68",
+      "brightGreen": "#b9e1a5",
+      "yellow": "#d4b87f",
+      "brightYellow": "#e6d5b3",
+      "blue": "#a3bee0",
+      "brightBlue": "#c8d8ed",
+      "magenta": "#e3abd8",
+      "brightMagenta": "#eecbe7",
+      "cyan": "#77c9d2",
+      "brightCyan": "#addee4",
+      "black": "#272f42",
+      "brightBlack": "#adb7c7",
+      "white": "#b3bdce",
+      "brightWhite": "#f0f3f8",
+      "cursor": "#e8c98f",
+      "selectionBackground": "#65676f"
+    }
   }
 }

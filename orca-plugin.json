@@ -24,6 +24,14 @@
       { "id": "fishbone-shoal", "title": "fishbone Shoal", "path": "themes/shoal.json" },
       { "id": "fishbone-steelhead", "title": "fishbone Steelhead", "path": "themes/steelhead.json" },
       { "id": "fishbone-bluefin", "title": "fishbone Bluefin", "path": "themes/bluefin.json" }
+    ],
+    "terminalThemes": [
+      { "id": "fishbone-harbor-fog", "title": "fishbone Harbor Fog", "path": "terminal/harbor-fog.json" },
+      { "id": "fishbone-tidewater", "title": "fishbone Tidewater", "path": "terminal/tidewater.json" },
+      { "id": "fishbone-oyster", "title": "fishbone Oyster", "path": "terminal/oyster.json" },
+      { "id": "fishbone-shoal", "title": "fishbone Shoal", "path": "terminal/shoal.json" },
+      { "id": "fishbone-steelhead", "title": "fishbone Steelhead", "path": "terminal/steelhead.json" },
+      { "id": "fishbone-bluefin", "title": "fishbone Bluefin", "path": "terminal/bluefin.json" }
     ]
   },
   "capabilities": []

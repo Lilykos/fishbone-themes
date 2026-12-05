@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build themes/*.json from palettes.json, after checking every contrast target.
+"""Build themes/*.json and terminal/*.json from palettes.json, after checking every contrast target.
 
     python3 scripts/build.py           # check, then write the theme files
     python3 scripts/build.py --check   # check only
 
-Edit colours in palettes.json, never in themes/ (it is overwritten).
+Edit colours in palettes.json, never in themes/ or terminal/ (they are overwritten).
 """
 import json
 import sys
@@ -31,17 +31,50 @@ def contrast(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
+GIT_DECORATION = 3.0  # Orca drops a git decoration colour under 3:1 on the sidebar
+ANSI_HUES = ["red", "green", "yellow", "blue", "magenta", "cyan"]
+
+
+def over(colour, alpha, surface):
+    """`colour` at `alpha` painted over the opaque `surface`, as an opaque hex colour."""
+    a = [int(colour.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    s = [int(surface.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#" + "".join(f"{round(x * alpha + y * (1 - alpha)):02x}" for x, y in zip(a, s))
+
+
+def selection_alpha(p):
+    # The dark themes' accents are light, so a stronger selection lifts the background too far
+    # under the text: 24% is the most that keeps 4.5:1 in all three (Bluefin is the tightest).
+    return 0.24 if p["base"] == "dark" else 0.20
+
+
 def check(slug, p):
     rules = [("fg", s, BODY) for s in ("editor", "bg", "sidebar", "wt")] + [("fg", "card", CARD)]
     rules += [("mfg", s, SECONDARY) for s in ("editor", "bg", "sidebar", "wt")]
     rules += [("fg", "accentbg", SECONDARY), ("pfg", "primary", SECONDARY)]
     rules += [(k, s, SYNTAX) for k in SYNTAX_KEYS + ["var", "punct"] for s in ("editor", "bg")]
     rules += [("comment", s, COMMENT) for s in ("editor", "bg")]
-    return [
+    rules += [(k, "sidebar", GIT_DECORATION) for k in ("string", "type", "red", "func", "comment")]
+    failures = [
         f"{slug}: {fg} on {bg} is {contrast(p[fg], p[bg]):.2f}:1, needs {need}:1"
         for fg, bg, need in rules
         if contrast(p[fg], p[bg]) < need
     ]
+    # Text over the editor selection, as Orca checks it: the translucent fill painted over the editor.
+    selected = over(p["primary"], selection_alpha(p), p["editor"])
+    if contrast(p["fg"], selected) < SECONDARY:
+        failures.append(f"{slug}: text on the editor selection is {contrast(p['fg'], selected):.2f}:1, needs {SECONDARY}:1")
+    # The terminal palette, on the terminal background (the editor surface).
+    a = p["ansi"]
+    term = [(k, SECONDARY) for k in ANSI_HUES + ["bright" + h.title() for h in ANSI_HUES]] + [("brightBlack", COMMENT)]
+    failures += [
+        f"{slug}: terminal {k} is {contrast(a[k], p['editor']):.2f}:1, needs {need}:1"
+        for k, need in term
+        if contrast(a[k], p["editor"]) < need
+    ]
+    if contrast(p["fg"], a["selectionBackground"]) < SECONDARY:
+        failures.append(f"{slug}: text on the terminal selection is {contrast(p['fg'], a['selectionBackground']):.2f}:1")
+    return failures
 
 
 def tokens(p):
@@ -83,7 +116,30 @@ def tokens(p):
         "--worktree-sidebar-accent-foreground": p["fg"],
         "--worktree-sidebar-border": p["border"],
         "--worktree-sidebar-ring": p["primary"],
+        # Tabs: the strip is the chrome, the active tab is the editor it opens onto.
+        "--tab-bar": p["bg"],
+        "--tab-active": p["editor"],
+        "--tab-active-foreground": p["fg"],
+        "--tab-active-indicator": p["primary"],
+        "--tab-inactive": p["bg"],
+        "--tab-inactive-foreground": p["mfg"],
+        "--text-link": p["func"],
+        "--editor-selection": p["primary"] + f"{round(selection_alpha(p) * 255):02x}",
+        "--diff-added": p["string"],
+        "--diff-removed": p["red"],
+        "--git-decoration-added": p["string"],
+        "--git-decoration-untracked": p["string"],
+        "--git-decoration-modified": p["type"],
+        "--git-decoration-deleted": p["red"],
+        "--git-decoration-renamed": p["func"],
+        "--git-decoration-copied": p["func"],
+        "--git-decoration-ignored": p["comment"],
     }
+
+
+def terminal(p):
+    return {"schemaVersion": 1, "mode": p["base"],
+            "terminal": {"background": p["editor"], "foreground": p["fg"], **p["ansi"]}}
 
 
 def rule(name, scope, colour=None, style=None):
@@ -133,10 +189,12 @@ def main():
     print(f"Contrast check passed for {len(palettes)} themes.")
     if "--check" in sys.argv:
         return
+    (ROOT / "terminal").mkdir(exist_ok=True)
     for slug, p in palettes.items():
         theme = {"schemaVersion": 1, "base": p["base"], "tokens": tokens(p), "tokenColors": token_colors(p)}
         (ROOT / "themes" / f"{slug}.json").write_text(json.dumps(theme, indent=2) + "\n")
-        print(f"  wrote themes/{slug}.json")
+        (ROOT / "terminal" / f"{slug}.json").write_text(json.dumps(terminal(p), indent=2) + "\n")
+        print(f"  wrote themes/{slug}.json and terminal/{slug}.json")
 
 
 if __name__ == "__main__":
