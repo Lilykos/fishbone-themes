@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>social</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  html, body, .stage { width: 1280px; height: 640px; }
+  /* The lockup matches every fishbone social preview: a 74px logo, 72px from the left. */
+  .sig { left: 72px; top: 120px; --logo: 74px; }
+  .caption { left: 76px; top: 222px; width: 560px; font-size: 26px; }
+  .back { left: 690px; top: 46px; width: 470px; }
+  .front { left: 780px; top: 210px; width: 440px; }
+  .sea { height: 240px; }
+  .on-water { left: 76px; bottom: 56px; width: 680px; font-size: 44px; }
+</style></head>
+<body><div class="stage">
+  <div class="sig"><img src="../../branding/fishbone/wordmark-full.svg" alt="fishbone Themes"></div>
+  <p class="caption">Six mid-tone themes for Orca: light themes dimmed down, dark themes lifted up.</p>
+  <img class="win back" src="windows/harbor-fog.png" alt="">
+  <img class="win front" src="windows/shoal.png" alt="">
+  <div class="sea" id="sea"></div>
+  <p class="on-water">The lightest dark, the darkest light</p>
+</div>
+<script src="wave.js"></script>
+<script>sea(document.getElementById('sea'), 1280, 240);</script>
+</body></html>

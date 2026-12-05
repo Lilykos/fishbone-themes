@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>screenshot</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  html, body, .stage { width: 1600px; height: 1000px; }
+  .kicker { left: 100px; top: 150px; }
+  .title { left: 96px; top: 190px; width: 680px; font-size: 88px; }
+  .caption { left: 100px; top: 320px; width: 560px; font-size: 30px; }
+  .win { left: 700px; top: 150px; width: 840px; }
+  .sea { height: 150px; }
+  .sig { left: 96px; bottom: 36px; --logo: 52px; }
+</style></head>
+<body><div class="stage">
+  <p class="kicker" id="k"></p>
+  <h1 class="title" id="t"></h1>
+  <p class="caption" id="c"></p>
+  <img class="win" id="w" alt="">
+  <div class="sea" id="sea"></div>
+  <div class="sig"><img src="../../branding/fishbone/wordmark-full-dark.svg" alt="fishbone Themes"></div>
+</div>
+<script src="wave.js"></script>
+<script>
+  // ?s= the theme's slug (windows/<s>.png), &k= kicker, &t= title, &c= caption.
+  const q = new URLSearchParams(location.search);
+  for (const id of ['k', 't', 'c']) document.getElementById(id).textContent = q.get(id) || '';
+  document.getElementById('w').src = 'windows/' + q.get('s') + '.png';
+  sea(document.getElementById('sea'), 1600, 150);
+</script></body></html>

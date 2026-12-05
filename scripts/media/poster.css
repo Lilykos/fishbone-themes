@@ -1,0 +1,18 @@
+/* The fishbone poster (as on fishbone Progress's and API Usage's catalog images): a pale sky over ink water, cut by
+   a wave in the logo's tile colour, with the product rising out of it. System fonts only: render.sh needs no network. */
+* { box-sizing: border-box; margin: 0; }
+:root { --sky: #eef0f3; --ink: #11131c; --water: #12121d; --wave: #3a5a86; --sub: #4b5160; }
+html, body { overflow: hidden; background: var(--sky); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: var(--ink); }
+.stage { position: relative; overflow: hidden; background: radial-gradient(70% 60% at 80% 20%, rgba(58, 90, 134, .12) 0%, rgba(58, 90, 134, 0) 70%), var(--sky); }
+/* A theme mockup: the window alone (windows/<slug>.png, 760x460 at 2x), with the poster's shadow. */
+.win { position: absolute; display: block; border-radius: 14px; box-shadow: 0 0 0 1px rgba(17, 19, 28, .08), 0 30px 80px rgba(17, 19, 28, .28); z-index: 1; }
+.sea { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; }
+.sea svg { display: block; width: 100%; height: 100%; }
+.title { position: absolute; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+.kicker { position: absolute; font-size: 22px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--wave); }
+.caption { position: absolute; color: var(--sub); line-height: 1.38; }
+/* The signature is the full lockup (logo and wordmark) as an SVG image, never live text. Its viewBox is in logo
+   heights × 100 plus room for descenders: size it by the logo's height (this one has no descenders, so 1.0). */
+.sig { position: absolute; z-index: 3; display: block; }
+.sig img { display: block; width: auto; height: var(--logo); }
+.on-water { position: absolute; z-index: 3; color: #fff; font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; }
