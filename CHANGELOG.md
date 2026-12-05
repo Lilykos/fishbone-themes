@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- **The agent chat follows the dark themes.** In Shoal, Steelhead and Bluefin the chat stayed black: its secondary text missed Orca's 4.5:1 rule on the chat background, so Orca dropped the theme's chat colours. That text is a step lighter now, and the build checks the chat too.
+
 ## 0.1.0
 
 The lightest dark, the darkest light. The first version of fishbone Themes: six mid-tone themes for Orca, between the usual very dark and very light.

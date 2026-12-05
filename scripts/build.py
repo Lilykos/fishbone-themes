@@ -91,7 +91,26 @@ def check(slug, p):
         failures.append(f"{slug}: terminal text is {contrast(p['fg'], p['term']):.2f}:1, needs {BODY}:1")
     if contrast(p["fg"], a["selectionBackground"]) < SECONDARY:
         failures.append(f"{slug}: text on the terminal selection is {contrast(p['fg'], a['selectionBackground']):.2f}:1")
+    failures += [f"{slug}: chat {name} is {ratio:.2f}:1, needs {SECONDARY}:1, so Orca would drop the chat colours"
+                 for name, ratio in chat_contrasts(p).items() if ratio < SECONDARY]
     return failures
+
+
+def chat_contrasts(p):
+    """Orca's agent chat mixes its own colours from the theme (main.css: the --chat-* mixes) and drops the
+    theme's chat colours when one of its text pairs falls under 4.5:1. These are the pairs a theme decides."""
+    dark = p["base"] == "dark"
+    canvas = over(p["fg"], 0.05 if dark else 0.0, p["bg"])
+    code = over(p["fg"], 0.035 if dark else 0.02, canvas)
+    user = over(p["fg"], 0.07 if dark else 0.04, canvas)
+    muted = p.get("chatMuted") or over(p["mfg"], 0.83 if dark else 1.0, canvas)
+    return {
+        "secondary text": contrast(muted, canvas),
+        "secondary text on code blocks": contrast(muted, code),
+        "text on code blocks": contrast(over(p["fg"], 0.88, canvas), code),
+        "code": contrast(over(p["fg"], 0.85, canvas), code),
+        "your messages": contrast(over(p["fg"], 0.98, canvas), user),
+    }
 
 
 def tokens(p):
@@ -151,6 +170,9 @@ def tokens(p):
         "--git-decoration-renamed": p["func"],
         "--git-decoration-copied": p["func"],
         "--git-decoration-ignored": p["comment"],
+        # The chat's secondary text sits on a canvas a step lighter than --background in the dark themes,
+        # where the derived colour falls under 4.5:1 and Orca would paint the chat black instead.
+        **({"--chat-muted-foreground": p["chatMuted"]} if p.get("chatMuted") else {}),
     }
 
 

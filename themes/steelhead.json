@@ -55,7 +55,8 @@
     "--git-decoration-deleted": "#efb4b9",
     "--git-decoration-renamed": "#93c9ec",
     "--git-decoration-copied": "#93c9ec",
-    "--git-decoration-ignored": "#aeb2b8"
+    "--git-decoration-ignored": "#aeb2b8",
+    "--chat-muted-foreground": "#c4c7ce"
   },
   "tokenColors": [
     {

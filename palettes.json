@@ -201,7 +201,8 @@
       "brightWhite": "#f1f3f7",
       "cursor": "#8ec5dc",
       "selectionBackground": "#53667a"
-    }
+    },
+    "chatMuted": "#c6cbd7"
   },
   "steelhead": {
     "title": "Steelhead",
@@ -252,7 +253,8 @@
       "brightWhite": "#f1f1f4",
       "cursor": "#a9b8f0",
       "selectionBackground": "#61677c"
-    }
+    },
+    "chatMuted": "#c4c7ce"
   },
   "bluefin": {
     "title": "Bluefin",
@@ -303,6 +305,7 @@
       "brightWhite": "#f0f3f8",
       "cursor": "#e8c98f",
       "selectionBackground": "#65676f"
-    }
+    },
+    "chatMuted": "#c9c9d9"
   }
 }
