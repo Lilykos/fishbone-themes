@@ -3,7 +3,7 @@
   "base": "dark",
   "tokens": {
     "--background": "#404349",
-    "--editor-surface": "#45484f",
+    "--editor-surface": "#31343b",
     "--foreground": "#e8e9ed",
     "--card": "#4c5058",
     "--card-foreground": "#e8e9ed",
@@ -40,7 +40,7 @@
     "--worktree-sidebar-border": "#5b5f69",
     "--worktree-sidebar-ring": "#a9b8f0",
     "--tab-bar": "#404349",
-    "--tab-active": "#45484f",
+    "--tab-active": "#31343b",
     "--tab-active-foreground": "#e8e9ed",
     "--tab-active-indicator": "#a9b8f0",
     "--tab-inactive": "#404349",

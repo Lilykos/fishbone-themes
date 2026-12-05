@@ -34,6 +34,14 @@ def contrast(a, b):
 GIT_DECORATION = 3.0  # Orca drops a git decoration colour under 3:1 on the sidebar
 ANSI_HUES = ["red", "green", "yellow", "blue", "magenta", "cyan"]
 
+# Orca paints a theme's code editor only when Monaco's own syntax colours (comment, string,
+# keyword, type, number) still reach 3:1 on the editor background; otherwise the whole editor
+# falls back to Monaco's default theme. That is why the dark themes' editors are darker than their
+# mid-tone chrome and terminal. 3.1 leaves a margin for rounding.
+MONACO_BUILT_IN = {"light": ["#008000", "#a31515", "#0000ff", "#008080", "#098658"],
+                   "dark": ["#608b4e", "#ce9178", "#569cd6", "#3dc9b0", "#b5cea8"]}
+MONACO_GATE = 3.1
+
 
 def over(colour, alpha, surface):
     """`colour` at `alpha` painted over the opaque `surface`, as an opaque hex colour."""
@@ -64,14 +72,23 @@ def check(slug, p):
     selected = over(p["primary"], selection_alpha(p), p["editor"])
     if contrast(p["fg"], selected) < SECONDARY:
         failures.append(f"{slug}: text on the editor selection is {contrast(p['fg'], selected):.2f}:1, needs {SECONDARY}:1")
-    # The terminal palette, on the terminal background (the editor surface).
+    # Orca's editor gate (see MONACO_GATE).
+    failures += [
+        f"{slug}: Monaco's built-in {c} is {contrast(c, p['editor']):.2f}:1 on the editor, so Orca would "
+        f"drop the editor colours; needs {MONACO_GATE}:1"
+        for c in MONACO_BUILT_IN[p["base"]]
+        if contrast(c, p["editor"]) < MONACO_GATE
+    ]
+    # The terminal palette, on the terminal background (its own mid-tone, not the editor's).
     a = p["ansi"]
     term = [(k, SECONDARY) for k in ANSI_HUES + ["bright" + h.title() for h in ANSI_HUES]] + [("brightBlack", COMMENT)]
     failures += [
-        f"{slug}: terminal {k} is {contrast(a[k], p['editor']):.2f}:1, needs {need}:1"
+        f"{slug}: terminal {k} is {contrast(a[k], p['term']):.2f}:1, needs {need}:1"
         for k, need in term
-        if contrast(a[k], p["editor"]) < need
+        if contrast(a[k], p["term"]) < need
     ]
+    if contrast(p["fg"], p["term"]) < BODY:
+        failures.append(f"{slug}: terminal text is {contrast(p['fg'], p['term']):.2f}:1, needs {BODY}:1")
     if contrast(p["fg"], a["selectionBackground"]) < SECONDARY:
         failures.append(f"{slug}: text on the terminal selection is {contrast(p['fg'], a['selectionBackground']):.2f}:1")
     return failures
@@ -139,7 +156,7 @@ def tokens(p):
 
 def terminal(p):
     return {"schemaVersion": 1, "mode": p["base"],
-            "terminal": {"background": p["editor"], "foreground": p["fg"], **p["ansi"]}}
+            "terminal": {"background": p["term"], "foreground": p["fg"], **p["ansi"]}}
 
 
 def rule(name, scope, colour=None, style=None):
