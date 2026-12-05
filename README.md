@@ -17,6 +17,10 @@
 Most themes are very dark or very light. These sit in the middle, so neither end glares. Each theme
 colours the whole app, the code editor and the terminal.
 
+<img src="images/harbor-fog.png" width="49%" alt="Mockup of Orca in fishbone Harbor Fog, a light blue-grey theme"> <img src="images/shoal.png" width="49%" alt="Mockup of Orca in fishbone Shoal, a slate-blue dark theme">
+
+All six are in [`images/`](images/) (mockups, drawn in each theme's colours).
+
 | Theme | Base | Look | Window L* | Editor L* | Terminal L* |
 |---|---|---|---|---|---|
 | **Harbor Fog** | light | Cool blue-grey, navy accent. | 82 | 85 | 85 |
