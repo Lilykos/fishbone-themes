@@ -1,7 +1,20 @@
-# fishbone Themes
+<div align="center">
 
-Six themes for [Orca](https://orca.dev) that sit in the middle. Most themes are very dark or very light. These
-light themes are dimmed down and these dark themes are lifted up, so neither end glares.
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/fishbone/wordmark-full-dark.svg">
+    <img src="branding/fishbone/wordmark-full.svg" width="315" alt="fishbone Themes">
+  </picture>
+</h1>
+
+**Six mid-tone themes for [Orca](https://orca.dev): light themes dimmed down, dark themes lifted up.**
+
+[![Orca](https://img.shields.io/badge/Orca-1.4.274%2B-3a5a86)](https://orca.dev)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3a5a86)](LICENSE)
+
+</div>
+
+Most themes are very dark or very light. These sit in the middle, so neither end glares.
 
 | Theme | Base | Look | Editor | Lightness (L*) | Text contrast |
 |---|---|---|---|---|---|
@@ -19,7 +32,7 @@ popovers), secondary text, syntax and diff colours at least 4.5:1, comments at l
 
 ## Install
 
-Needs Orca 1.4.246 or later.
+Needs Orca 1.4.274 or later.
 
 ```sh
 orca plugin install Lilykos/fishbone-themes
