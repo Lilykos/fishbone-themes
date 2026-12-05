@@ -97,20 +97,27 @@ def check(slug, p):
 
 
 def chat_contrasts(p):
-    """Orca's agent chat mixes its own colours from the theme (main.css: the --chat-* mixes) and drops the
-    theme's chat colours when one of its text pairs falls under 4.5:1. These are the pairs a theme decides."""
+    """Orca drops a theme colour when one of its pairs falls under 4.5:1 (plugin-theme-contrast-rules.ts), and
+    a dropped --muted-foreground even takes --background with it, which paints the agent chat black. These are
+    the pairs a mid-tone theme is most likely to miss, with the chat colours mixed as Orca's main.css mixes them."""
     dark = p["base"] == "dark"
     canvas = over(p["fg"], 0.05 if dark else 0.0, p["bg"])
     code = over(p["fg"], 0.035 if dark else 0.02, canvas)
     user = over(p["fg"], 0.07 if dark else 0.04, canvas)
     muted = p.get("chatMuted") or over(p["mfg"], 0.83 if dark else 1.0, canvas)
-    return {
+    pairs = {
+        "secondary text on quiet fills": contrast(p["mfg"], p["muted"]),
+        "secondary text on host badges": contrast(p["mfg"], over(p["accentbg"], 0.8 if dark else 1.0, p["wt"])),
         "secondary text": contrast(muted, canvas),
         "secondary text on code blocks": contrast(muted, code),
         "text on code blocks": contrast(over(p["fg"], 0.88, canvas), code),
         "code": contrast(over(p["fg"], 0.85, canvas), code),
         "your messages": contrast(over(p["fg"], 0.98, canvas), user),
     }
+    if dark:
+        pairs["selected text in your messages"] = contrast(p["fg"], over(p["primary"], DARK_CHAT_SELECTION_ALPHA, user))
+        pairs["inline code in your messages"] = contrast(over(p["fg"], 0.85, canvas), p["editor"])
+    return pairs
 
 
 def tokens(p):
@@ -170,9 +177,26 @@ def tokens(p):
         "--git-decoration-renamed": p["func"],
         "--git-decoration-copied": p["func"],
         "--git-decoration-ignored": p["comment"],
-        # The chat's secondary text sits on a canvas a step lighter than --background in the dark themes,
-        # where the derived colour falls under 4.5:1 and Orca would paint the chat black instead.
-        **({"--chat-muted-foreground": p["chatMuted"]} if p.get("chatMuted") else {}),
+        **(dark_chat_tokens(p) if p["base"] == "dark" else {}),
+    }
+
+
+# How strongly the dark themes' chat selection and diff lines tint the chat. Orca's own derived tints are
+# made for a near-black canvas; on a mid-tone one they leave the text on them under 4.5:1, and Orca then
+# drops the theme's colours (a dropped --muted-foreground even takes --background, and the chat goes black).
+DARK_CHAT_SELECTION_ALPHA = 0.13
+DARK_DIFF_ALPHA = 0.07
+
+
+def dark_chat_tokens(p):
+    return {
+        # The chat's secondary text sits on a canvas a step lighter than --background.
+        "--chat-muted-foreground": p["chatMuted"],
+        # Inline code sits on your own messages too: the darker editor colour keeps it readable there.
+        "--chat-inline-code": p["editor"],
+        "--chat-selection": p["primary"] + f"{round(DARK_CHAT_SELECTION_ALPHA * 255):02x}",
+        "--diff-added-background": p["string"] + f"{round(DARK_DIFF_ALPHA * 255):02x}",
+        "--diff-removed-background": p["red"] + f"{round(DARK_DIFF_ALPHA * 255):02x}",
     }
 
 

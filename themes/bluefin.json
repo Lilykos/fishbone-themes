@@ -14,7 +14,7 @@
     "--secondary": "#45506b",
     "--secondary-foreground": "#e6eaf3",
     "--muted": "#45506b",
-    "--muted-foreground": "#b3bdce",
+    "--muted-foreground": "#cacada",
     "--accent": "#4d5976",
     "--accent-foreground": "#e6eaf3",
     "--border": "#56637f",
@@ -44,7 +44,7 @@
     "--tab-active-foreground": "#e6eaf3",
     "--tab-active-indicator": "#e8c98f",
     "--tab-inactive": "#3a4560",
-    "--tab-inactive-foreground": "#b3bdce",
+    "--tab-inactive-foreground": "#cacada",
     "--text-link": "#8fcfe6",
     "--editor-selection": "#e8c98f3d",
     "--diff-added": "#bcd79e",
@@ -56,7 +56,11 @@
     "--git-decoration-renamed": "#8fcfe6",
     "--git-decoration-copied": "#8fcfe6",
     "--git-decoration-ignored": "#adb7c7",
-    "--chat-muted-foreground": "#c9c9d9"
+    "--chat-muted-foreground": "#c9c9d9",
+    "--chat-inline-code": "#293450",
+    "--chat-selection": "#e8c98f21",
+    "--diff-added-background": "#bcd79e12",
+    "--diff-removed-background": "#f1acb412"
   },
   "tokenColors": [
     {
