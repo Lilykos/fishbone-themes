@@ -4,7 +4,7 @@
   "name": "fishbone Themes",
   "version": "0.1.0",
   "execution": "data",
-  "description": "Six mid-tone themes for the in-between: three light themes dimmed down and three dark themes lifted up, all cool blue-grey, with every colour checked for contrast.",
+  "description": "The lightest dark, the darkest light. Six mid-tone themes for Orca, with matching terminal colours: Harbor Fog, Tidewater and Oyster are light themes dimmed down; Shoal, Steelhead and Bluefin are dark themes lifted up. More: https://github.com/Lilykos/fishbone-themes",
   "author": {
     "name": "Lilykos",
     "url": "https://github.com/Lilykos"
@@ -13,6 +13,42 @@
   "repository": "https://github.com/Lilykos/fishbone-themes",
   "homepage": "https://github.com/Lilykos/fishbone-themes",
   "icon": "branding/fishbone/icon.png",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "fishbone Themes, 'The lightest dark, the darkest light': mockups of Orca in Harbor Fog and Shoal over a blue wave."
+  },
+  "screenshots": [
+    {
+      "path": "images/screenshot-harbor-fog.png",
+      "caption": "Harbor Fog, a light theme",
+      "alt": "fishbone Harbor Fog, a light theme in cool blue-grey, on a mockup of Orca with an editor, file explorer and terminal."
+    },
+    {
+      "path": "images/screenshot-tidewater.png",
+      "caption": "Tidewater, a light theme",
+      "alt": "fishbone Tidewater, a light theme in teal-grey, on a mockup of Orca with an editor, file explorer and terminal."
+    },
+    {
+      "path": "images/screenshot-oyster.png",
+      "caption": "Oyster, a light theme",
+      "alt": "fishbone Oyster, a light theme in neutral cool grey, on a mockup of Orca with an editor, file explorer and terminal."
+    },
+    {
+      "path": "images/screenshot-shoal.png",
+      "caption": "Shoal, a dark theme",
+      "alt": "fishbone Shoal, a dark theme in slate blue, on a mockup of Orca with an editor, file explorer and terminal."
+    },
+    {
+      "path": "images/screenshot-steelhead.png",
+      "caption": "Steelhead, a dark theme",
+      "alt": "fishbone Steelhead, a dark theme in graphite, on a mockup of Orca with an editor, file explorer and terminal."
+    },
+    {
+      "path": "images/screenshot-bluefin.png",
+      "caption": "Bluefin, a dark theme",
+      "alt": "fishbone Bluefin, a dark theme in denim navy, on a mockup of Orca with an editor, file explorer and terminal."
+    }
+  ],
   "engines": {
     "orca": ">=1.4.274"
   },
@@ -82,37 +118,5 @@
       }
     ]
   },
-  "capabilities": [],
-  "screenshots": [
-    {
-      "path": "images/harbor-fog.png",
-      "caption": "Harbor Fog (light)",
-      "alt": "Mockup of Orca in fishbone Harbor Fog, a light theme in cool blue-grey with a navy accent: editor, file explorer and terminal."
-    },
-    {
-      "path": "images/tidewater.png",
-      "caption": "Tidewater (light)",
-      "alt": "Mockup of Orca in fishbone Tidewater, a light theme in teal-grey with a deep teal accent: editor, file explorer and terminal."
-    },
-    {
-      "path": "images/oyster.png",
-      "caption": "Oyster (light)",
-      "alt": "Mockup of Orca in fishbone Oyster, a light theme in neutral cool grey with an indigo accent: editor, file explorer and terminal."
-    },
-    {
-      "path": "images/shoal.png",
-      "caption": "Shoal (dark)",
-      "alt": "Mockup of Orca in fishbone Shoal, a dark theme in slate blue with an ice-blue accent: editor, file explorer and terminal."
-    },
-    {
-      "path": "images/steelhead.png",
-      "caption": "Steelhead (dark)",
-      "alt": "Mockup of Orca in fishbone Steelhead, a dark theme in graphite with a periwinkle accent: editor, file explorer and terminal."
-    },
-    {
-      "path": "images/bluefin.png",
-      "caption": "Bluefin (dark)",
-      "alt": "Mockup of Orca in fishbone Bluefin, a dark theme in denim navy with a warm sand accent: editor, file explorer and terminal."
-    }
-  ]
+  "capabilities": []
 }

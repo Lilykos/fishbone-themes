@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-The first version of fishbone Themes: six mid-tone themes for Orca, between the usual very dark and very light.
+The lightest dark, the darkest light. The first version of fishbone Themes: six mid-tone themes for Orca, between the usual very dark and very light.
 
 - **Three light themes, dimmed down.** Harbor Fog (blue-grey), Tidewater (teal-grey) and Oyster (neutral grey, the dimmest window).
 - **Three dark themes, lifted up.** Shoal (slate blue), Steelhead (graphite) and Bluefin (denim navy). Their window and terminal are mid-tone; their code editor is darker, because Orca only paints a theme's editor when its fallback syntax colours stay readable on it.
