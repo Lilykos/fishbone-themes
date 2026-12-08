@@ -6,9 +6,9 @@ Not a real screenshot: Orca isn't involved. render.sh runs it.
 import html, json, os, subprocess, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = sys.argv[1]
+OUT = os.path.abspath(sys.argv[1])
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-P = json.load(open(os.path.join(REPO, "palettes.json")))
+P = json.load(open(os.environ.get("PALETTES") or os.path.join(REPO, "palettes.json")))  # PALETTES=<file> for candidates
 os.makedirs(OUT, exist_ok=True)
 
 K, S, F, TY, N, C, D, PU, V, CO = "keyword", "string", "func", "type", "number", "const", "deco", "punct", "var", "comment"
@@ -34,7 +34,7 @@ TERM = [
     [("yellow", "d513edf "), ("cyan", "(HEAD -> "), ("green", "fishbone-ui"), ("cyan", ") "), ("fg", "Darker editors")],
     [("yellow", "b9ba252 "), ("fg", "Add matching terminal palettes")],
     [("cyan", "❯ "), ("fg", "python3 scripts/build.py --check")],
-    [("fg", "Contrast check "), ("green", "passed"), ("fg", " for 6 themes.")],
+    [("fg", "Contrast check "), ("green", "passed"), ("fg", " for 10 themes.")],
     [("cyan", "❯ "), ("cursor", "")],
 ]
 FILES = [("▾ themes", 0, None), ("bluefin.json", 1, "modified"), ("harbor-fog.json", 1, None), ("oyster.json", 1, "modified"),

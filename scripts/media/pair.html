@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>pair</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  html, body, .stage { width: 1600px; height: 1000px; }
+  .kicker { left: 100px; top: 150px; }
+  .title { left: 96px; top: 190px; width: 600px; font-size: 80px; line-height: 1.02; }
+  .caption { left: 100px; top: 390px; width: 560px; font-size: 30px; }
+  .back { left: 690px; top: 90px; width: 760px; }
+  .front { left: 820px; top: 380px; width: 720px; }
+  .sea { height: 150px; }
+  .sig { left: 96px; bottom: 36px; --logo: 52px; }
+</style></head>
+<body><div class="stage">
+  <p class="kicker" id="k"></p>
+  <h1 class="title" id="t"></h1>
+  <p class="caption" id="c"></p>
+  <img class="win back" id="a" alt="">
+  <img class="win front" id="b" alt="">
+  <div class="sea" id="sea"></div>
+  <div class="sig"><img src="../../branding/fishbone/wordmark-full-dark.svg" alt="fishbone Themes"></div>
+</div>
+<script src="wave.js"></script>
+<script>
+  // ?a= and &b= two themes' slugs (windows/<slug>.png; b sits in front), &k= kicker, &t= title, &c= caption.
+  const q = new URLSearchParams(location.search);
+  for (const id of ['k', 't', 'c']) document.getElementById(id).textContent = q.get(id) || '';
+  for (const id of ['a', 'b']) document.getElementById(id).src = 'windows/' + q.get(id) + '.png';
+  sea(document.getElementById('sea'), 1600, 150);
+</script></body></html>
