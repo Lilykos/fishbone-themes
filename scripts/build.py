@@ -7,6 +7,7 @@
 Edit colours in palettes.json, never in themes/ or terminal/ (they are overwritten).
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -117,6 +118,9 @@ def chat_contrasts(p):
     if dark:
         pairs["selected text in your messages"] = contrast(p["fg"], over(p["primary"], DARK_CHAT_SELECTION_ALPHA, user))
         pairs["inline code in your messages"] = contrast(over(p["fg"], 0.85, canvas), p["editor"])
+        # Chat diff rows: the diff hue mixed 70% into the text, on the theme's line tint over the chat.
+        for side, key in (("added", "string"), ("removed", "red")):
+            pairs[f"{side} lines in chat diffs"] = contrast(over(p[key], 0.7, p["fg"]), over(p[key], DARK_DIFF_ALPHA, canvas))
     return pairs
 
 
@@ -244,7 +248,7 @@ def token_colors(p):
 
 
 def main():
-    palettes = json.loads((ROOT / "palettes.json").read_text())
+    palettes = json.loads(Path(os.environ.get("PALETTES") or ROOT / "palettes.json").read_text())
     failures = [f for slug, p in palettes.items() for f in check(slug, p)]
     if failures:
         print("Contrast check failed:\n  " + "\n  ".join(failures))

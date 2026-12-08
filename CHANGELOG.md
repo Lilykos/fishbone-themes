@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- **Four new themes, ten in all.** Sandbar is a light theme in warm sand with a deep petrol accent. Reef (deep pine-teal, coral accent), Cuttlefish (warm cocoa brown-grey, amber accent) and Abyss (deep petrol water, apricot accent) are dark. Each has a matching terminal theme, and each looks clearly different from the six that were already here.
+- **Diff lines in the agent chat are checked too.** Orca mixes a diff's colour into the chat text, and drops the theme's diff tints when that mix misses 4.5:1. The build now checks it, so the new dark themes keep their diff colours.
+- **Catalog pictures in pairs.** The catalog shows up to six pictures, so each one now shows two themes; the README still has one per theme.
+
 ## 0.1.2
 
 - **Fixed: the dark themes really paint the agent chat now.** 0.1.1 fixed one colour, but Orca still rejected the dark themes' secondary text on its quiet fills, and with it their background, so the chat and a few surfaces stayed Orca's near-black. Secondary text, chat selection, inline code and diff lines are tuned to Orca's rules now, and the build checks those pairs.
