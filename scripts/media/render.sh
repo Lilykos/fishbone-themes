@@ -17,10 +17,10 @@ poster() {
 }
 poster harbor-fog "Light theme" "Harbor Fog" "Cool blue-grey with a navy accent. A light theme, dimmed down so it doesn't glare."
 poster tidewater "Light theme" "Tidewater" "Teal-grey with a deep teal accent: a touch greener than Harbor Fog."
-poster oyster "Light theme" "Oyster" "Nearly neutral cool grey with an indigo accent. The dimmest of the light themes."
+poster oyster "Light theme" "Oyster" "Neutral grey with an indigo accent: no tint, just a dimmed page."
 poster sandbar "Light theme" "Sandbar" "Warm sand with a deep petrol accent: Solarized Light's warmth, dimmed down."
 poster shoal "Dark theme" "Shoal" "Slate blue with an ice-blue accent. A dark theme, lifted up off black."
-poster steelhead "Dark theme" "Steelhead" "Graphite with a faint blue cast and a periwinkle accent."
+poster steelhead "Dark theme" "Steelhead" "Neutral graphite with a periwinkle accent."
 poster bluefin "Dark theme" "Bluefin" "Denim navy with a warm sand accent."
 poster reef "Dark theme" "Reef" "Deep pine-teal with a coral accent."
 poster cuttlefish "Dark theme" "Cuttlefish" "Warm cocoa brown-grey with an amber accent."

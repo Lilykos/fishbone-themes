@@ -23,7 +23,8 @@ Ten mid-tone themes for [Orca](https://orca.dev): light themes dimmed down, dark
 Most themes sit at the ends of the scale: near-black dark themes and near-white light ones. Those ends are where
 glare lives. Bright text on black halos, and a white page shines back at you. fishbone Themes stays away from
 both: the light themes are a few steps darker than paper, and the dark themes a few steps lighter than ink. Every
-colour is tuned for that middle ground, so text stays crisp without the contrast being harsh.
+colour is tuned for that middle ground, so text stays crisp without the contrast being harsh: body text sits
+at about 7.5:1 rather than near-white or near-black, and the syntax colours share one lightness, so code reads evenly.
 
 Each theme colours the whole app, the code editor and the terminal. Most keep to cool, quiet blue-greys; Sandbar,
 Reef, Cuttlefish and Abyss bring in warm sand, pine water, cocoa and deep petrol.
@@ -34,10 +35,10 @@ Reef, Cuttlefish and Abyss bring in warm sand, pine water, cocoa and deep petrol
 |---|---|---|
 | Light | **Harbor Fog** | Cool blue-grey, navy accent. |
 | Light | **Tidewater** | Teal-grey, deep teal accent. |
-| Light | **Oyster** | Nearly neutral cool grey, indigo accent. The dimmest light window. |
+| Light | **Oyster** | Neutral grey, indigo accent. |
 | Light | **Sandbar** | Warm sand and linen, deep petrol accent. |
 | Dark | **Shoal** | Slate blue, ice-blue accent. |
-| Dark | **Steelhead** | Graphite with a faint blue cast, periwinkle accent. |
+| Dark | **Steelhead** | Neutral graphite, periwinkle accent. |
 | Dark | **Bluefin** | Denim navy, warm sand accent. |
 | Dark | **Reef** | Deep pine-teal, coral accent. |
 | Dark | **Cuttlefish** | Warm cocoa brown-grey, amber accent. |
@@ -65,28 +66,23 @@ depending on its mode, so you can pair any light one with any dark one.
 
 ## How readable is it?
 
-Every colour is checked against the surfaces it sits on (WCAG contrast): body text at least 7:1 (6:1 on popovers);
-secondary text, syntax, diff and terminal colours at least 4.5:1; comments at least 4.2:1.
+Every colour is checked against the surfaces it sits on (WCAG contrast). Body text reaches at least 7:1 in the
+editor and 6:1 on the window, sidebars, cards and terminal. Secondary text, syntax, links, Git colours, diff text in
+the chat and the twelve ANSI hues reach 4.5:1. Comments reach 4.5:1 on the editor and 3.5:1 on the current line,
+and selected code keeps at least 3:1.
 
-| Theme | Window L* | Editor L* | Terminal L* |
+| Themes | Window L* | Editor L* | Terminal L* |
 |---|---|---|---|
-| Harbor Fog | 82 | 85 | 85 |
-| Tidewater | 82 | 86 | 86 |
-| Oyster | 77 | 85 | 80 |
-| Sandbar | 82 | 85 | 85 |
-| Shoal | 29 | 22 | 32 |
-| Steelhead | 28 | 22 | 31 |
-| Bluefin | 29 | 22 | 32 |
-| Reef | 31 | 22 | 33 |
-| Cuttlefish | 31 | 22 | 33 |
-| Abyss | 31 | 22 | 32 |
+| Light (all four) | 81 | 85 | 85 |
+| Dark (all six) | 26 | 22 | 22 |
 
 L* is lightness, from 0 (black) to 100 (white). For comparison: Nord is about 22, One Dark about 18, Solarized Light
 about 97, GitHub Light 100.
 
-The dark themes' code editors are darker than their window and terminal on purpose. Orca only paints a theme's
-editor when its own fallback syntax colours stay readable on it, which rules out a mid-tone dark editor; the build
-checks this, so every theme's editor shows in Orca as designed.
+Each editor sits right at the limit Orca allows. Orca only paints a theme's code editor while Monaco's built-in
+syntax colours keep 3:1 on its background, which holds dark editors at about L*22 or below and light ones at
+about L*84 or above. The window stays within a few points of the editor instead of drifting towards grey, and the
+in-between feel comes from the softer text and syntax colours.
 
 ## Changing a colour
 
