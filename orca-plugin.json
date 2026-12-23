@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "fishbone-themes",
   "name": "fishbone Themes",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "execution": "data",
   "description": "The lightest dark, the darkest light. Ten mid-tone themes for Orca, with matching terminal colours: Harbor Fog, Tidewater, Oyster and Sandbar are light themes dimmed down; Shoal, Steelhead, Bluefin, Reef, Cuttlefish and Abyss are dark themes lifted up. More: https://github.com/Lilykos/fishbone-themes",
   "author": {

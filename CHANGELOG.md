@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- **Softer, more even colours in all ten themes.** Body text drops from about 10–12:1 to about 7.5:1, and the syntax colours share one lightness, so code reads evenly instead of some colours jumping out. Theme names and IDs stay the same.
+- **Every editor sits right at Orca's limit**: L*22 for the dark themes and L*85 for the light ones, the lightest dark and darkest light that Orca will still paint. The window, sidebars and terminal stay within a few points of it.
+- **Git colours and links have their own inks**, and the current line, selection and selected rows are tinted in each theme's own hue.
+- **Oyster is neutral grey and Steelhead neutral graphite**, which sets them further apart from Harbor Fog and Shoal.
+- The build checks selected code at 3:1 and comments on the current line at 3.5:1, besides the existing rules.
+
 ## 0.2.0
 
 - **Four new themes, ten in all.** Sandbar is a light theme in warm sand with a deep petrol accent. Reef (deep pine-teal, coral accent), Cuttlefish (warm cocoa brown-grey, amber accent) and Abyss (deep petrol water, apricot accent) are dark. Each has a matching terminal theme, and each looks clearly different from the six that were already here.

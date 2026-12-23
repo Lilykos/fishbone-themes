@@ -2,65 +2,69 @@
   "schemaVersion": 1,
   "base": "dark",
   "tokens": {
-    "--background": "#3d4556",
-    "--editor-surface": "#2c3547",
-    "--foreground": "#e7ebf1",
-    "--card": "#4b5366",
-    "--card-foreground": "#e7ebf1",
-    "--popover": "#4b5366",
-    "--popover-foreground": "#e7ebf1",
-    "--primary": "#8ec5dc",
-    "--primary-foreground": "#1f2530",
-    "--secondary": "#495163",
-    "--secondary-foreground": "#e7ebf1",
-    "--muted": "#495163",
-    "--muted-foreground": "#c9cdd9",
-    "--accent": "#525b70",
-    "--accent-foreground": "#e7ebf1",
-    "--border": "#586278",
-    "--input": "#586278",
-    "--ring": "#8ec5dc",
-    "--chart-1": "#8ec5dc",
-    "--chart-2": "#b9d69b",
-    "--chart-3": "#90d2e2",
-    "--chart-4": "#a5dfd4",
-    "--chart-5": "#dbb9e6",
-    "--sidebar": "#394050",
-    "--sidebar-foreground": "#e7ebf1",
-    "--sidebar-primary": "#8ec5dc",
-    "--sidebar-primary-foreground": "#1f2530",
-    "--sidebar-accent": "#525b70",
-    "--sidebar-accent-foreground": "#e7ebf1",
-    "--sidebar-border": "#586278",
-    "--sidebar-ring": "#8ec5dc",
-    "--worktree-sidebar": "#343b4a",
-    "--worktree-sidebar-foreground": "#e7ebf1",
-    "--worktree-sidebar-accent": "#525b70",
-    "--worktree-sidebar-accent-foreground": "#e7ebf1",
-    "--worktree-sidebar-border": "#586278",
-    "--worktree-sidebar-ring": "#8ec5dc",
-    "--tab-bar": "#3d4556",
-    "--tab-active": "#2c3547",
-    "--tab-active-foreground": "#e7ebf1",
-    "--tab-active-indicator": "#8ec5dc",
-    "--tab-inactive": "#3d4556",
-    "--tab-inactive-foreground": "#c9cdd9",
-    "--text-link": "#90d2e2",
-    "--editor-selection": "#8ec5dc3d",
-    "--diff-added": "#b9d69b",
-    "--diff-removed": "#f3afb4",
-    "--git-decoration-added": "#b9d69b",
-    "--git-decoration-untracked": "#b9d69b",
-    "--git-decoration-modified": "#a5dfd4",
-    "--git-decoration-deleted": "#f3afb4",
-    "--git-decoration-renamed": "#90d2e2",
-    "--git-decoration-copied": "#90d2e2",
-    "--git-decoration-ignored": "#afb9c4",
-    "--chat-muted-foreground": "#c6cbd7",
-    "--chat-inline-code": "#2c3547",
-    "--chat-selection": "#8ec5dc21",
-    "--diff-added-background": "#b9d69b12",
-    "--diff-removed-background": "#f3afb412"
+    "--background": "#2f3f4c",
+    "--editor-surface": "#273643",
+    "--foreground": "#c2cfda",
+    "--card": "#354552",
+    "--card-foreground": "#c2cfda",
+    "--popover": "#354552",
+    "--popover-foreground": "#c2cfda",
+    "--primary": "#78bdd8",
+    "--primary-foreground": "#162531",
+    "--secondary": "#344451",
+    "--secondary-foreground": "#c2cfda",
+    "--muted": "#344451",
+    "--muted-foreground": "#a5bacb",
+    "--accent": "#244762",
+    "--accent-foreground": "#c2cfda",
+    "--border": "#394b5a",
+    "--input": "#394b5a",
+    "--ring": "#78bdd8",
+    "--chart-1": "#78bdd8",
+    "--chart-2": "#8ebe84",
+    "--chart-3": "#7cb7e9",
+    "--chart-4": "#d2ac6a",
+    "--chart-5": "#e9a086",
+    "--sidebar": "#2e3c49",
+    "--sidebar-foreground": "#c2cfda",
+    "--sidebar-primary": "#78bdd8",
+    "--sidebar-primary-foreground": "#162531",
+    "--sidebar-accent": "#244762",
+    "--sidebar-accent-foreground": "#c2cfda",
+    "--sidebar-border": "#394b5a",
+    "--sidebar-ring": "#78bdd8",
+    "--worktree-sidebar": "#2c3b47",
+    "--worktree-sidebar-foreground": "#c2cfda",
+    "--worktree-sidebar-active": "#244762",
+    "--worktree-sidebar-accent": "#244762",
+    "--worktree-sidebar-accent-foreground": "#c2cfda",
+    "--worktree-sidebar-border": "#394b5a",
+    "--worktree-sidebar-ring": "#78bdd8",
+    "--tab-bar": "#2f3f4c",
+    "--tab-active": "#273643",
+    "--tab-active-foreground": "#c2cfda",
+    "--tab-active-indicator": "#78bdd8",
+    "--tab-inactive": "#2f3f4c",
+    "--tab-inactive-foreground": "#a5bacb",
+    "--text-link": "#63bcec",
+    "--chat-user-message": "#244762",
+    "--chat-code-block": "#354552",
+    "--chat-inline-code": "#273643",
+    "--chat-muted-foreground": "#a5bacb",
+    "--chat-selection": "#78bdd8",
+    "--chat-selection-foreground": "#162531",
+    "--editor-selection": "#145368",
+    "--diff-added": "#88c98a",
+    "--diff-removed": "#ffa09d",
+    "--git-decoration-added": "#88c98a",
+    "--git-decoration-untracked": "#88c98a",
+    "--git-decoration-modified": "#dda95f",
+    "--git-decoration-deleted": "#ffa09d",
+    "--git-decoration-renamed": "#63bcec",
+    "--git-decoration-copied": "#63bcec",
+    "--git-decoration-ignored": "#89a0b4",
+    "--diff-added-background": "#88c98a0e",
+    "--diff-removed-background": "#ffa09d0e"
   },
   "tokenColors": [
     {
@@ -70,7 +74,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#afb9c4",
+        "foreground": "#89a0b4",
         "fontStyle": "italic"
       }
     },
@@ -83,7 +87,7 @@
         "variable.language"
       ],
       "settings": {
-        "foreground": "#a5c3ec"
+        "foreground": "#bda7e8"
       }
     },
     {
@@ -93,7 +97,7 @@
         "punctuation.accessor"
       ],
       "settings": {
-        "foreground": "#d2d9e0"
+        "foreground": "#9db4c8"
       }
     },
     {
@@ -105,7 +109,7 @@
         "markup.raw"
       ],
       "settings": {
-        "foreground": "#b9d69b"
+        "foreground": "#8ebe84"
       }
     },
     {
@@ -115,7 +119,7 @@
         "string.regexp"
       ],
       "settings": {
-        "foreground": "#ebd29b"
+        "foreground": "#e9a086"
       }
     },
     {
@@ -124,7 +128,7 @@
         "constant.numeric"
       ],
       "settings": {
-        "foreground": "#dbb9e6"
+        "foreground": "#e9a086"
       }
     },
     {
@@ -135,7 +139,7 @@
         "variable.other.constant"
       ],
       "settings": {
-        "foreground": "#ebd29b"
+        "foreground": "#e9a086"
       }
     },
     {
@@ -147,7 +151,7 @@
         "variable.function"
       ],
       "settings": {
-        "foreground": "#90d2e2"
+        "foreground": "#7cb7e9"
       }
     },
     {
@@ -161,7 +165,7 @@
         "support.class"
       ],
       "settings": {
-        "foreground": "#a5dfd4"
+        "foreground": "#d2ac6a"
       }
     },
     {
@@ -172,7 +176,7 @@
         "support.variable"
       ],
       "settings": {
-        "foreground": "#dde2ea"
+        "foreground": "#adbdca"
       }
     },
     {
@@ -183,7 +187,7 @@
         "meta.object-literal.key"
       ],
       "settings": {
-        "foreground": "#a5dfd4"
+        "foreground": "#7cb7e9"
       }
     },
     {
@@ -193,7 +197,7 @@
         "meta.brace"
       ],
       "settings": {
-        "foreground": "#d2d9e0"
+        "foreground": "#9db4c8"
       }
     },
     {
@@ -202,7 +206,7 @@
         "entity.name.tag"
       ],
       "settings": {
-        "foreground": "#a5c3ec"
+        "foreground": "#bda7e8"
       }
     },
     {
@@ -212,7 +216,7 @@
         "support.type.property-name"
       ],
       "settings": {
-        "foreground": "#a5dfd4"
+        "foreground": "#7cb7e9"
       }
     },
     {
@@ -223,7 +227,7 @@
         "storage.type.annotation"
       ],
       "settings": {
-        "foreground": "#efb08f"
+        "foreground": "#e0a574"
       }
     },
     {
@@ -233,7 +237,7 @@
         "entity.name.section"
       ],
       "settings": {
-        "foreground": "#90d2e2",
+        "foreground": "#7cb7e9",
         "fontStyle": "bold"
       }
     },
@@ -262,7 +266,7 @@
         "string.other.link"
       ],
       "settings": {
-        "foreground": "#90d2e2",
+        "foreground": "#7cb7e9",
         "fontStyle": "underline"
       }
     },
@@ -272,7 +276,7 @@
         "markup.quote"
       ],
       "settings": {
-        "foreground": "#afb9c4",
+        "foreground": "#89a0b4",
         "fontStyle": "italic"
       }
     },
@@ -282,7 +286,7 @@
         "markup.inserted"
       ],
       "settings": {
-        "foreground": "#b9d69b"
+        "foreground": "#8ebe84"
       }
     },
     {
@@ -291,7 +295,7 @@
         "markup.changed"
       ],
       "settings": {
-        "foreground": "#a5dfd4"
+        "foreground": "#d2ac6a"
       }
     },
     {
@@ -300,7 +304,7 @@
         "markup.deleted"
       ],
       "settings": {
-        "foreground": "#f3afb4"
+        "foreground": "#fc9592"
       }
     },
     {
@@ -310,7 +314,7 @@
         "message.error"
       ],
       "settings": {
-        "foreground": "#f3afb4"
+        "foreground": "#fc9592"
       }
     }
   ]

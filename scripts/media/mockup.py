@@ -30,8 +30,8 @@ CODE = [
     [(PU, "}")],
 ]
 TERM = [
-    [("cyan", "❯ "), ("fg", "git log --oneline -3")],
-    [("yellow", "d513edf "), ("cyan", "(HEAD -> "), ("green", "fishbone-ui"), ("cyan", ") "), ("fg", "Darker editors")],
+    [("cyan", "❯ "), ("fg", "git log --oneline -2")],
+    [("yellow", "d513edf "), ("cyan", "(HEAD -> "), ("green", "fishbone-ui"), ("cyan", ") "), ("fg", "Soften contrast")],
     [("yellow", "b9ba252 "), ("fg", "Add matching terminal palettes")],
     [("cyan", "❯ "), ("fg", "python3 scripts/build.py --check")],
     [("fg", "Contrast check "), ("green", "passed"), ("fg", " for 10 themes.")],
@@ -40,9 +40,9 @@ TERM = [
 FILES = [("▾ themes", 0, None), ("bluefin.json", 1, "modified"), ("harbor-fog.json", 1, None), ("oyster.json", 1, "modified"),
          ("shoal.json", 1, None), ("▾ terminal", 0, None), ("shoal.json", 1, "added"), ("old-palette.json", 1, "deleted"),
          ("▾ scripts", 0, None), ("build.py", 1, "modified"), ("palettes.json", 0, None), (".DS_Store", 0, "ignored")]
-GIT = {"modified": "type", "added": "string", "deleted": "red", "ignored": "comment"}
-WORKTREES = [("fishbone-themes", "fishbone-ui", "primary", True), ("fishbone-progress", "main", "string", False),
-             ("fishbone-design", "main", "type", False), ("fishbone-usage", "main", "string", False)]
+GIT = {"modified": "modified", "added": "added", "deleted": "removed", "ignored": "comment"}
+WORKTREES = [("fishbone-themes", "fishbone-ui", "primary", True), ("fishbone-progress", "main", "added", False),
+             ("fishbone-design", "main", "modified", False), ("fishbone-usage", "main", "added", False)]
 
 
 def esc(t):
@@ -53,8 +53,7 @@ def page(slug, p):
     a = p["ansi"]
     v = {**{k: p[k] for k in ("bg", "editor", "term", "sidebar", "wt", "card", "border", "accentbg", "fg", "mfg",
                               "primary", "pfg", "comment", "keyword", "string", "func", "type", "number", "const",
-                              "deco", "punct", "var", "red")}, **{f"a-{k}": c for k, c in a.items()}}
-    sel_alpha = 0.24 if p["base"] == "dark" else 0.20
+                              "deco", "punct", "var", "added", "modified", "removed", "selection")}, **{f"a-{k}": c for k, c in a.items()}}
     style = ";".join(f"--{k}:{c}" for k, c in v.items())
     code = "".join(
         f'<div class="ln{" cur" if i == 10 else ""}"><span class="no">{i}</span><span>'
@@ -99,11 +98,11 @@ main{{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--edi
 .tab.on{{background:var(--editor);color:var(--fg);box-shadow:inset 0 2px 0 var(--primary)}}
 .term-tab .tab.on{{background:var(--term)}}
 .code{{flex:1;padding:4px 0;font:10.5px/1.5 "SF Mono",ui-monospace,Menlo,monospace;overflow:hidden}}
-.ln{{display:flex;white-space:pre}}.ln.cur{{background:color-mix(in srgb,var(--fg) 7%,transparent)}}
-.no{{width:32px;text-align:right;padding-right:12px;color:var(--mfg);opacity:.75;flex:none}}.cur .no{{color:var(--fg);opacity:1}}
+.ln{{display:flex;white-space:pre}}.ln.cur{{background:var(--accentbg)}}
+.no{{width:32px;text-align:right;padding-right:12px;color:var(--mfg);flex:none}}.cur .no{{color:var(--fg);opacity:1}}
 .t-comment{{color:var(--comment);font-style:italic}}.t-keyword{{color:var(--keyword)}}.t-string{{color:var(--string)}}.t-func{{color:var(--func)}}
 .t-type{{color:var(--type)}}.t-number{{color:var(--number)}}.t-const{{color:var(--const)}}.t-deco{{color:var(--deco)}}.t-punct{{color:var(--punct)}}.t-var{{color:var(--var)}}
-.t-sel{{color:var(--var);background:color-mix(in srgb,var(--primary) {round(sel_alpha * 100)}%,transparent);border-radius:2px}}
+.t-sel{{color:var(--var);background:var(--selection);border-radius:2px}}
 .term-tab{{border-top:1px solid var(--border)}}
 .term{{height:112px;flex:none;background:var(--term);padding:8px 12px;font:10.5px/1.5 "SF Mono",ui-monospace,Menlo,monospace;display:flex;gap:18px}}
 .term .out div{{white-space:pre}}

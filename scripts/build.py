@@ -13,10 +13,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Minimum WCAG contrast ratios, measured against the surfaces each colour sits on. Cards (popovers,
-# menus) are raised and lighter in the dark themes, so they get 6:1: meeting 7:1 there would push
-# the dark themes' text to pure white, the glare these themes exist to avoid.
-BODY, CARD, SECONDARY, SYNTAX, COMMENT = 7.0, 6.0, 4.5, 4.5, 4.2
+# The window and terminal sit closer to mid-grey than the editor. At L*39 even pure white
+# falls short of 7:1, so reserve that target for the editor and keep 6:1 on the other surfaces.
+EDITOR, BODY, SECONDARY, SYNTAX = 7.0, 6.0, 4.5, 4.5
+SELECTED, COMMENT_LINE = 3.0, 3.5  # code under the selection; a comment on the current line
 SYNTAX_KEYS = ["keyword", "string", "func", "type", "number", "const", "deco", "tag", "attr", "red"]
 
 
@@ -51,26 +51,25 @@ def over(colour, alpha, surface):
     return "#" + "".join(f"{round(x * alpha + y * (1 - alpha)):02x}" for x, y in zip(a, s))
 
 
-def selection_alpha(p):
-    # The dark themes' accents are light, so a stronger selection lifts the background too far
-    # under the text: 24% is the most that keeps 4.5:1 in all three (Bluefin is the tightest).
-    return 0.24 if p["base"] == "dark" else 0.20
-
-
 def check(slug, p):
-    rules = [("fg", s, BODY) for s in ("editor", "bg", "sidebar", "wt")] + [("fg", "card", CARD)]
-    rules += [("mfg", s, SECONDARY) for s in ("editor", "bg", "sidebar", "wt")]
-    rules += [("fg", "accentbg", SECONDARY), ("pfg", "primary", SECONDARY)]
-    rules += [(k, s, SYNTAX) for k in SYNTAX_KEYS + ["var", "punct"] for s in ("editor", "bg")]
-    rules += [("comment", s, COMMENT) for s in ("editor", "bg")]
-    rules += [(k, "sidebar", GIT_DECORATION) for k in ("string", "type", "red", "func", "comment")]
+    rules = [("fg", "editor", EDITOR)] + [("fg", s, BODY) for s in ("bg", "sidebar", "wt", "card", "term")]
+    rules += [("mfg", s, SECONDARY) for s in ("editor", "bg", "sidebar", "wt", "muted", "accentbg")]
+    rules += [("fg", "accentbg", SECONDARY), ("fg", "muted", SECONDARY), ("pfg", "primary", SECONDARY)]
+    # Monaco uses the accent fill for the current line. UI links and file states have their own
+    # inks so syntax needn't be pushed towards black or white to work outside the editor.
+    rules += [(k, s, SYNTAX) for k in SYNTAX_KEYS + ["var", "punct"] for s in ("editor", "accentbg")]
+    # Selected code only needs to stay legible: the selection is a short-lived highlight.
+    rules += [(k, "selection", SELECTED) for k in SYNTAX_KEYS + ["var", "punct", "comment"]]
+    rules += [("comment", "editor", SYNTAX), ("comment", "accentbg", COMMENT_LINE)]
+    rules += [(k, s, SECONDARY) for k in ("added", "modified", "removed", "link") for s in ("sidebar", "bg", "accentbg")]
+    rules += [("link", "editor", SECONDARY), ("comment", "sidebar", GIT_DECORATION)]
+    rules += [("primary", s, 3.0) for s in ("bg", "sidebar", "wt", "term")]
     failures = [
         f"{slug}: {fg} on {bg} is {contrast(p[fg], p[bg]):.2f}:1, needs {need}:1"
         for fg, bg, need in rules
         if contrast(p[fg], p[bg]) < need
     ]
-    # Text over the editor selection, as Orca checks it: the translucent fill painted over the editor.
-    selected = over(p["primary"], selection_alpha(p), p["editor"])
+    selected = p["selection"]
     if contrast(p["fg"], selected) < SECONDARY:
         failures.append(f"{slug}: text on the editor selection is {contrast(p['fg'], selected):.2f}:1, needs {SECONDARY}:1")
     # Orca's editor gate (see MONACO_GATE).
@@ -82,14 +81,12 @@ def check(slug, p):
     ]
     # The terminal palette, on the terminal background (its own mid-tone, not the editor's).
     a = p["ansi"]
-    term = [(k, SECONDARY) for k in ANSI_HUES + ["bright" + h.title() for h in ANSI_HUES]] + [("brightBlack", COMMENT)]
+    term = ANSI_HUES + ["bright" + h.title() for h in ANSI_HUES] + ["brightBlack"]
     failures += [
-        f"{slug}: terminal {k} is {contrast(a[k], p['term']):.2f}:1, needs {need}:1"
-        for k, need in term
-        if contrast(a[k], p["term"]) < need
+        f"{slug}: terminal {k} is {contrast(a[k], p['term']):.2f}:1, needs {SECONDARY}:1"
+        for k in term
+        if contrast(a[k], p["term"]) < SECONDARY
     ]
-    if contrast(p["fg"], p["term"]) < BODY:
-        failures.append(f"{slug}: terminal text is {contrast(p['fg'], p['term']):.2f}:1, needs {BODY}:1")
     if contrast(p["fg"], a["selectionBackground"]) < SECONDARY:
         failures.append(f"{slug}: text on the terminal selection is {contrast(p['fg'], a['selectionBackground']):.2f}:1")
     failures += [f"{slug}: chat {name} is {ratio:.2f}:1, needs {SECONDARY}:1, so Orca would drop the chat colours"
@@ -97,30 +94,36 @@ def check(slug, p):
     return failures
 
 
+# Use the actual 8-bit tint for both the checks and the emitted diff tokens.
+DIFF_ALPHA = 14
+
+
 def chat_contrasts(p):
-    """Orca drops a theme colour when one of its pairs falls under 4.5:1 (plugin-theme-contrast-rules.ts), and
-    a dropped --muted-foreground even takes --background with it, which paints the agent chat black. These are
-    the pairs a mid-tone theme is most likely to miss, with the chat colours mixed as Orca's main.css mixes them."""
+    """Check Orca's derived chat colours on the surfaces emitted by tokens()."""
     dark = p["base"] == "dark"
     canvas = over(p["fg"], 0.05 if dark else 0.0, p["bg"])
-    code = over(p["fg"], 0.035 if dark else 0.02, canvas)
-    user = over(p["fg"], 0.07 if dark else 0.04, canvas)
-    muted = p.get("chatMuted") or over(p["mfg"], 0.83 if dark else 1.0, canvas)
+    body = over(p["fg"], 0.88, canvas)
+    code = over(p["fg"], 0.85, canvas)
+    link = over(p["link"], 0.7, p["fg"])
+    muted = p.get("chatMuted", p["mfg"])
     pairs = {
-        "secondary text on quiet fills": contrast(p["mfg"], p["muted"]),
         "secondary text on host badges": contrast(p["mfg"], over(p["accentbg"], 0.8 if dark else 1.0, p["wt"])),
         "secondary text": contrast(muted, canvas),
-        "secondary text on code blocks": contrast(muted, code),
-        "text on code blocks": contrast(over(p["fg"], 0.88, canvas), code),
-        "code": contrast(over(p["fg"], 0.85, canvas), code),
-        "your messages": contrast(over(p["fg"], 0.98, canvas), user),
+        "body text": contrast(body, canvas),
+        "links": contrast(link, canvas),
+        "secondary text on code blocks": contrast(muted, p["card"]),
+        "text on code blocks": contrast(body, p["card"]),
+        "code": contrast(code, p["card"]),
+        "your messages": contrast(over(p["fg"], 0.98, canvas), p["accentbg"]),
+        "bold in your messages": contrast(body, p["accentbg"]),
+        "links in your messages": contrast(link, p["accentbg"]),
+        "inline code": contrast(code, p["editor"]),
+        "inline links": contrast(link, p["editor"]),
     }
-    if dark:
-        pairs["selected text in your messages"] = contrast(p["fg"], over(p["primary"], DARK_CHAT_SELECTION_ALPHA, user))
-        pairs["inline code in your messages"] = contrast(over(p["fg"], 0.85, canvas), p["editor"])
-        # Chat diff rows: the diff hue mixed 70% into the text, on the theme's line tint over the chat.
-        for side, key in (("added", "string"), ("removed", "red")):
-            pairs[f"{side} lines in chat diffs"] = contrast(over(p[key], 0.7, p["fg"]), over(p[key], DARK_DIFF_ALPHA, canvas))
+    for side in ("added", "removed"):
+        text = over(p[side], 0.7, p["fg"])
+        for name, surface in (("chat", canvas), ("code blocks", p["card"])):
+            pairs[f"{side} lines in {name}"] = contrast(text, over(p[side], DIFF_ALPHA / 255, surface))
     return pairs
 
 
@@ -159,6 +162,7 @@ def tokens(p):
         "--sidebar-ring": p["primary"],
         "--worktree-sidebar": p["wt"],
         "--worktree-sidebar-foreground": p["fg"],
+        "--worktree-sidebar-active": p["accentbg"],
         "--worktree-sidebar-accent": p["accentbg"],
         "--worktree-sidebar-accent-foreground": p["fg"],
         "--worktree-sidebar-border": p["border"],
@@ -170,37 +174,25 @@ def tokens(p):
         "--tab-active-indicator": p["primary"],
         "--tab-inactive": p["bg"],
         "--tab-inactive-foreground": p["mfg"],
-        "--text-link": p["func"],
-        "--editor-selection": p["primary"] + f"{round(selection_alpha(p) * 255):02x}",
-        "--diff-added": p["string"],
-        "--diff-removed": p["red"],
-        "--git-decoration-added": p["string"],
-        "--git-decoration-untracked": p["string"],
-        "--git-decoration-modified": p["type"],
-        "--git-decoration-deleted": p["red"],
-        "--git-decoration-renamed": p["func"],
-        "--git-decoration-copied": p["func"],
-        "--git-decoration-ignored": p["comment"],
-        **(dark_chat_tokens(p) if p["base"] == "dark" else {}),
-    }
-
-
-# How strongly the dark themes' chat selection and diff lines tint the chat. Orca's own derived tints are
-# made for a near-black canvas; on a mid-tone one they leave the text on them under 4.5:1, and Orca then
-# drops the theme's colours (a dropped --muted-foreground even takes --background, and the chat goes black).
-DARK_CHAT_SELECTION_ALPHA = 0.13
-DARK_DIFF_ALPHA = 0.07
-
-
-def dark_chat_tokens(p):
-    return {
-        # The chat's secondary text sits on a canvas a step lighter than --background.
-        "--chat-muted-foreground": p["chatMuted"],
-        # Inline code sits on your own messages too: the darker editor colour keeps it readable there.
+        "--text-link": p["link"],
+        "--chat-user-message": p["accentbg"],
+        "--chat-code-block": p["card"],
         "--chat-inline-code": p["editor"],
-        "--chat-selection": p["primary"] + f"{round(DARK_CHAT_SELECTION_ALPHA * 255):02x}",
-        "--diff-added-background": p["string"] + f"{round(DARK_DIFF_ALPHA * 255):02x}",
-        "--diff-removed-background": p["red"] + f"{round(DARK_DIFF_ALPHA * 255):02x}",
+        "--chat-muted-foreground": p.get("chatMuted", p["mfg"]),
+        "--chat-selection": p["primary"],
+        "--chat-selection-foreground": p["pfg"],
+        "--editor-selection": p["selection"],
+        "--diff-added": p["added"],
+        "--diff-removed": p["removed"],
+        "--git-decoration-added": p["added"],
+        "--git-decoration-untracked": p["added"],
+        "--git-decoration-modified": p["modified"],
+        "--git-decoration-deleted": p["removed"],
+        "--git-decoration-renamed": p["link"],
+        "--git-decoration-copied": p["link"],
+        "--git-decoration-ignored": p["comment"],
+        "--diff-added-background": p["added"] + f"{DIFF_ALPHA:02x}",
+        "--diff-removed-background": p["removed"] + f"{DIFF_ALPHA:02x}",
     }
 
 
